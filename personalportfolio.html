@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tejasvi Dagar | Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ed;
+            color: #243d2a;
+        }
+
+        header {
+            background-color: #ffffff;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        header h2 {
+            color: #347a3e;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #294b30;
+            margin-left: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #72ad68;
+            border-bottom: 2px solid #72ad68;
+            padding-bottom: 5px;
+        }
+
+        .home {
+            min-height: 500px;
+            padding: 70px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .home-text {
+            max-width: 550px;
+        }
+
+        .home-text h1 {
+            font-size: 48px;
+            color: #347a3e;
+            margin-bottom: 15px;
+        }
+
+        .home-text h3 {
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .home-text p {
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #438b4b;
+            color: white;
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #245b2d;
+            transform: translateY(-4px);
+        }
+
+        .cartoon {
+            width: 300px;
+            height: 320px;
+            background-color: #d5edce;
+            border-radius: 50% 50% 45% 45%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            transition: 0.4s;
+        }
+
+        .cartoon:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .cartoon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        section {
+            padding: 65px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #347a3e;
+            font-size: 32px;
+            margin-bottom: 35px;
+        }
+
+        .about {
+            background-color: white;
+            border-radius: 25px;
+            margin: 20px 7%;
+            padding: 45px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+        }
+
+        .about p {
+            font-size: 17px;
+            line-height: 1.9;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .hobbies {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .hobby-card {
+            background-color: #e5f3df;
+            padding: 25px;
+            width: 180px;
+            border-radius: 18px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .hobby-card:hover {
+            background-color: #c8e7bd;
+            transform: translateY(-8px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .hobby-card h3 {
+            margin-top: 10px;
+            color: #347a3e;
+        }
+
+        .contact {
+            background-color: white;
+            border-radius: 25px;
+            margin: 20px 7%;
+            padding: 45px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+        }
+
+        .contact-info {
+            text-align: center;
+            margin-bottom: 30px;
+            line-height: 2;
+        }
+
+        .contact-info a {
+            color: #347a3e;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            color: #82b876;
+        }
+
+        form {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        form label {
+            display: block;
+            margin: 15px 0 8px;
+            font-weight: bold;
+        }
+
+        form input,
+        form textarea {
+            width: 100%;
+            padding: 13px;
+            border: 2px solid #d4e7ce;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        form input:focus,
+        form textarea:focus {
+            border-color: #438b4b;
+            box-shadow: 0 0 5px #b4d9aa;
+        }
+
+        form textarea {
+            resize: vertical;
+        }
+
+        form button {
+            margin-top: 20px;
+            padding: 13px 30px;
+            background-color: #438b4b;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        form button:hover {
+            background-color: #245b2d;
+            transform: scale(1.05);
+        }
+
+        footer {
+            background-color: #d5edce;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            color: #294b30;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 7px;
+                font-size: 14px;
+            }
+
+            .home {
+                text-align: center;
+                justify-content: center;
+            }
+
+            .home-text h1 {
+                font-size: 36px;
+            }
+
+            .about,
+            .contact {
+                margin: 15px 4%;
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>MY PORTFOLIO</h2>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="home" id="home">
+
+        <div class="home-text">
+            <h3>Hello Everyone!</h3>
+
+            <h1>I'm Tejasvi Dagar</h1>
+
+            <h3>A First Year B.Tech AI/ML Student</h3>
+
+            <p>
+                Welcome to my personal portfolio!
+                I am studying at KR Mangalam University.
+                I am a creative person who loves learning,
+                exploring new things and turning ideas into reality.
+            </p>
+
+            <a href="#about" class="btn">Explore More</a>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+
+        <h2 class="section-title">About Me</h2>
+
+        <p>
+            Hey! I am Tejasvi Dagar, a first-year B.Tech student
+            specializing in Artificial Intelligence and Machine
+            Learning at KR Mangalam University.
+            I love exploring new technologies, learning different
+            skills and being creative. I believe every new day
+            is an opportunity to learn something new.
+        </p>
+
+        <h2 class="section-title" style="margin-top: 40px;">
+            My Hobbies
+        </h2>
+
+        <div class="hobbies">
+
+            <div class="hobby-card">
+                <h1>🏏</h1>
+                <h3>Cricket</h3>
+                <p>Love playing cricket.</p>
+            </div>
+
+            <div class="hobby-card">
+                <h1>🏐</h1>
+                <h3>Volleyball</h3>
+                <p>Enjoy playing volleyball.</p>
+            </div>
+
+            <div class="hobby-card">
+                <h1>⚽</h1>
+                <h3>Football</h3>
+                <p>Football is my passion.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="contact" id="contact">
+
+        <h2 class="section-title">Contact Me</h2>
+
+        <div class="contact-info">
+            <p>Want to connect with me? Feel free to reach out!</p>
+
+            <p>
+                Email:
+                <a href="mailto:tejasvidagar20@gmail.com">
+                    tejasvidagar20@gmail.com
+                </a>
+            </p>
+        </div>
+
+        <h2 class="section-title">Feedback Form</h2>
+
+        <form>
+
+            <label for="name">Your Name</label>
+            <input type="text" id="name"
+                placeholder="Enter your name" required>
+
+            <label for="email">Your Email</label>
+            <input type="email" id="email"
+                placeholder="Enter your email" required>
+
+            <label for="feedback">Your Feedback</label>
+            <textarea id="feedback" rows="5"
+                placeholder="Share your thoughts about my portfolio..."
+                required></textarea>
+
+            <button type="submit">Submit Feedback</button>
+
+        </form>
+
+    </section>
+
+    <footer>
+        <p>Made with love by Tejasvi Dagar</p>
+        <p>Dream Big | Learn More | Keep Growing</p>
+        <p>&copy; 2026 All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
